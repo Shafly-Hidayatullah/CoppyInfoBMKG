@@ -4,9 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>InfoBMKG</title>
-    <link rel="icon" type="image/x-icon" href="assets/InfoBMKG.png">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="css/app.css"></script>
+    <link rel="icon" type="image/x-icon" href="{{ asset('assets/InfoBMKG.png') }}">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-gray-100 text-gray-900 h-[670px] w-[360px] flex flex-col justify-center mx-auto my-8 border border-gray-300 rounded-lg shadow-lg">
     <div class="flex flex-col text-center items-center justify-center gap-2">
@@ -180,32 +179,31 @@
             </defs>
             </svg>
         </div>
-        <div class="flex flex-row items-center justify-between gap-4">
-            <el-dropdown class="inline-block">
-                <button class="inline-flex w-full justify-center gap-x-1.5 rounded-md bg-white/10 px-3 py-2 text-sm font-semibold text-white inset-ring-1 inset-ring-white/5 hover:bg-white/20">
-                    Options
-                    <svg viewBox="0 0 20 20" fill="currentColor" data-slot="icon" aria-hidden="true" class="-mr-1 size-5 text-gray-400">
-                    <path d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" fill-rule="evenodd" />
+
+        <div class="flex flex-row items-start justify-between gap-4">
+            <div class="flex flex-col relative">
+                <button id="dropdownButton"
+                class="inline-flex items-center justify-center w-48 border border-black rounded-full px-4 py-2 text-sm text-center position-relative ">
+                    Cari Kelurahan / Desa
+                    <svg class="w-4 h-4 ms-1.5 -me-0.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <path d="m19 9-7 7-7-7" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                 </button>
-
-                <el-menu anchor="bottom end" popover class="w-56 origin-top-right rounded-md bg-gray-800 outline-1 -outline-offset-1 outline-white/10 transition transition-discrete [--anchor-gap:--spacing(2)] data-closed:scale-95 data-closed:transform data-closed:opacity-0 data-enter:duration-100 data-enter:ease-out data-leave:duration-75 data-leave:ease-in">
-                    <div class="py-1">
-                    <a href="#" class="block px-4 py-2 text-sm text-gray-300 focus:bg-white/5 focus:text-white focus:outline-hidden">Account settings</a>
-                    <a href="#" class="block px-4 py-2 text-sm text-gray-300 focus:bg-white/5 focus:text-white focus:outline-hidden">Support</a>
-                    <a href="#" class="block px-4 py-2 text-sm text-gray-300 focus:bg-white/5 focus:text-white focus:outline-hidden">License</a>
-                    <form action="#" method="POST">
-                        <button type="submit" class="block w-full px-4 py-2 text-left text-sm text-gray-300 focus:bg-white/5 focus:text-white focus:outline-hidden">Sign out</button>
-                    </form>
-                    </div>
-                </el-menu>
-            </el-dropdown>
-            <button class="p-2 px-5 bg-blue-500 text-white rounded-full">
-                Pilih
+                <div id="dropdownMenu" class="z-10 hidden w-48 bg-white rounded-xl absolute top-full">
+                    @foreach ($locations as $location)
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                            {{ $location->name }}
+                        </a>
+                    @endforeach
+                </div>
+            </div>              
+            <button onclick="window.location.href='{{ route('home') }}'" class="p-2 px-5 bg-blue-500 text-white rounded-full font-medium flex items-center gap-2">
+                Pilih       
             </button>
         </div>
         <p>atau</p>
-        <button>
+        <button onclick="window.location.href='{{ route('home') }}'" class="p-2 px-5 bg-blue-500 text-white rounded-full font-medium flex items-center gap-2">
             Gunakan GPS
         </button>
     </div>
