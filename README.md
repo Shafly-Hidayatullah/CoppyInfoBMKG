@@ -38,7 +38,7 @@ php artisan migrate
 ```
 php artisan db:seed
 ```
-11. Jalankan Laravel
+9. Jalankan Laravel
 ```
 php artisan serve
 ```
