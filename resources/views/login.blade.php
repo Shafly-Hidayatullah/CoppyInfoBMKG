@@ -191,11 +191,10 @@
                     </svg>
                 </button>
                 <div id="dropdownMenu" class="z-10 hidden w-48 bg-white rounded-xl absolute top-full">
-                    @foreach ($locations as $location)
-                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                            {{ $location->name }}
-                        </a>
-                    @endforeach
+                    <ul>
+                        <li>
+                        </li>
+                    </ul>
                 </div>
             </div>              
             <button onclick="window.location.href='{{ route('home') }}'" class="p-2 px-5 bg-blue-500 text-white rounded-full font-medium flex items-center gap-2">
