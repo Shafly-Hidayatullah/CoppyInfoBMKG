@@ -31,8 +31,10 @@ php artisan key:generate
 ```
 6. Sesuaikan koneksi di file .env
 7. Masukkan skema
-8. php artisan migrate
-9. Masukkan beberapa data dasar
+```
+php artisan migrate
+```
+8. Masukkan beberapa data dasar
 ```
 php artisan db:seed
 ```
