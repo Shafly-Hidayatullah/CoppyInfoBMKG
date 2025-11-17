@@ -25,3 +25,11 @@ Route::get('/login', function () {
 Route::get('/cuaca', function () {
     return view('cuaca');
 })->name('cuaca');
+
+
+// 5026231175 Route untuk Climate dan Weather
+Route::get('/climates/filter', [ClimateController::class, 'filterByDate'])->name('climates.filter');
+Route::get('/weathers/location/{locationId}', [WeatherController::class, 'getByLocation'])->name('weathers.location');
+
+Route::resource('climates', ClimateController::class);
+Route::resource('weathers', WeatherController::class);
