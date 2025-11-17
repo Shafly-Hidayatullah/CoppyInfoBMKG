@@ -37,3 +37,7 @@ Route::get('/weathers/location/{locationId}', [WeatherController::class, 'getByL
 
 Route::resource('climates', ClimateController::class);
 Route::resource('weathers', WeatherController::class);
+
+// 5026231175 Route untuk Satellite Imagery
+Route::resource('satellite', SatelliteImageryController::class);
+Route::get('/satellite-filter', [SatelliteImageryController::class, 'filterByInterval'])->name('satellite.filter');
