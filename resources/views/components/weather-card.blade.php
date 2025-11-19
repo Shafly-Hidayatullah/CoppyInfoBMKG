@@ -1,10 +1,13 @@
-<div class="from-blue-400 to-blue-600 rounded-lg p-6 shadow-lg border-solid border-1 border-black">
+<div class="from-blue-400 to-blue-600 rounded-xl p-6 shadow-lg border-solid border-1 border-black mx-2">
     <div class="flex justify-between items-start mb-4">
         <div>
             <h3 class="text-lg font-semibold">Cuaca Saat Ini</h3>
             <p class="text-sm">Jakarta, Indonesia</p>
+            <div class="text-5xl font-bold mb-2">28°C</div>
+            <p class="">Cerah / Partly Cloudy</p>
         </div>
-        <svg width="28" height="25" viewBox="0 0 28 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+        
+        <svg width="112" height="100" viewBox="0 0 28 25" fill="none" xmlns="http://www.w3.org/2000/svg">
             <g filter="url(#filter0_d_629_408)">
                 <path d="M13.8393 4.68123C14.0145 4.7826 14.2406 4.73521 14.351 4.56557L14.7733 3.9166C14.9088 3.70837 14.851 3.42899 14.636 3.30455C14.421 3.18012 14.1487 3.2686 14.0357 3.48987L13.6837 4.17947C13.5916 4.35972 13.6642 4.57986 13.8393 4.68123Z" fill="#FFD400"/>
                 <path d="M10.3391 3.74438C10.5415 3.74438 10.7139 3.58992 10.7243 3.38776L10.7643 2.61323C10.777 2.36587 10.5868 2.15381 10.3391 2.15381C10.0914 2.15381 9.90114 2.36587 9.91389 2.61323L9.95384 3.38776C9.96426 3.58992 10.1367 3.74438 10.3391 3.74438Z" fill="#FFD400"/>
@@ -47,10 +50,6 @@
             </svg>
     </div>
 
-    <div class="mb-6">
-        <div class="text-5xl font-bold mb-2">28°C</div>
-        <p class="">Cerah / Partly Cloudy</p>
-    </div>
     <div class="flex flex-row justify-between items-center">
         <div class="flex flex-col justify-center items-center">
             <p>

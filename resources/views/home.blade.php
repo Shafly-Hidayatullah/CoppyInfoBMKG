@@ -13,17 +13,17 @@
                 </button>
             </div>
         </form>
-        <div class="mt-6 px-2">
+        <a>
             @include('components.alert')
-        </div>
-        <div class="mt-8 px-2">
+        </a>
+        <a onclick="window.location.href='{{ route('cuaca') }}'">
             @include('components.weather-card')
-        </div>
-        <div>
+        </a>
+        <a>
             @include('components.alert-gempa')
-        </div>
-        <div>
+        </a>
+        <a onclick="window.location.href='{{ route('gempa') }}'">
             @include('components.gempa-map')
-        </div>
+        </a>
     </div>
 @endsection

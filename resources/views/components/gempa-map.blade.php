@@ -1,4 +1,4 @@
-<div class="mt-6 p-4 border border-gray-300 rounded-lg shadow-lg bg-white mx-2 my-6">
+<div class="mt-6 p-4 border border-gray-300 rounded-lg shadow-lg bg-white mx-2">
     <p class="font-bold text-xl">
         Gempa Bumi Terkini
     </p>

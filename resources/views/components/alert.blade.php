@@ -1,4 +1,4 @@
-<div class="flex flex-row justify-between items-center border border-solid border-black p-4 rounded-lg bg-yellow-400 rounded-xl shadow-xl">
+<div class="flex flex-row justify-between items-center border border-solid border-black p-4 mx-2 my-5 rounded-lg bg-yellow-400 rounded-xl shadow-xl">
         <p class="text-xs font-medium max-w-xs">
             Akan terjadi hujan pada pukul 15.00 WIB. Jangan lupa membawa payung!
         </p>
