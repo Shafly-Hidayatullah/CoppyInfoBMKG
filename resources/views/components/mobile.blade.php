@@ -7,8 +7,17 @@
     <link rel="icon" type="image/x-icon" href="assets/InfoBMKG.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="css/app.css"></script>
+    <style>
+        * {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        *::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
 </head>
-<body class="bg-gray-100 text-gray-900 h-[670px] w-[360px] flex flex-col mx-auto my-8 border border-gray-300 rounded-xl shadow-lg">
+<body class="bg-gray-100 text-gray-900 h-[670px] w-[360px] flex flex-col mx-auto my-8 border border-gray-300 rounded-xl shadow-lg overflow-hidden">
     <!-- Header -->
     <header class="bg-blue-600 text-white py-3 px-4 flex flex-row justify-center gap-3 items-center shadow-md rounded-t-lg">
         <svg width="32" height="33" viewBox="0 0 32 33" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
