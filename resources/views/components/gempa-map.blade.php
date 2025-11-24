@@ -1,15 +1,10 @@
-<div class="mt-6 p-4 border border-gray-300 rounded-lg shadow-lg bg-white mx-2">
+<div class="mt-6 p-4 border border-gray-300 rounded-lg shadow-lg bg-white m-2">
     <p class="font-bold text-xl">
         Gempa Bumi Terkini
     </p>
-    <iframe class="mt-2 w-full rounded-md"
-    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3151.8354345094066!2d144.95373631531693!3d-37.81627977975151!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzfCsDQ5JzAwLjYiUzE0NMKwNTcnMTQuMCJF!5e0!3m2!1sen!2sid!4v1600000000000"
-    width="265"
-    height="225"
-    style="border:0;"
-    allowfullscreen=""
-    loading="lazy">
-    </iframe>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    <div id="gempa-map" class="mt-2 w-full rounded-md" style="height: 225px;"></div>
+    
     <div class="flex flex-row justify-between items-center mt-4 font-bold text-xs">
         <div class="flex flex-col justify-center items-center">
             <div class="flex flex-row items-center">
@@ -37,4 +32,21 @@
         </div>
     </div>
 </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const map = L.map('gempa-map').setView([-37.8136, 144.9631], 10);
+        
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors',
+            maxZoom: 19
+        }).addTo(map);
+        
+        L.marker([-37.8136, 144.9631]).addTo(map)
+            .bindPopup('Gempa Bumi - Magnitudo 5.2<br>Kedalaman: 59 km')
+            .openPopup();
+    });
+</script>
+
 

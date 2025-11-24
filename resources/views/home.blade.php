@@ -1,8 +1,8 @@
 @extends('components.mobile')
 
 @section('content')
-    <div class="container">
-        <form action="" class="max-w-md mx-auto">
+    <div class="container mt-4">
+        <form action="POST" class="max-w-md mx-auto">
             <label for="search" class="block mb-2.5 text-sm font-medium text-heading sr-only ">Search</label>
             <div class=" relative flex flex-row items-center justify-center w-full-md">
                 <input type="search" id="search" class="form-control w-full mx-2 p-2 rounded-full shadow-md placeholder: text-sm" id="search" name="search" placeholder="Cuaca hari ini">
@@ -22,7 +22,7 @@
         <a>
             @include('components.alert-gempa')
         </a>
-        <a onclick="window.location.href='{{ route('gempa') }}'">
+        <a onclick="window.location.href='{{ route('gempa-detail') }}'">
             @include('components.gempa-map')
         </a>
     </div>
