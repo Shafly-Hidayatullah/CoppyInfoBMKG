@@ -26,6 +26,17 @@ Route::get('/cuaca', function () {
     return view('cuaca');
 })->name('cuaca');
 
+Route::get('/udara', function () {
+    return view('udara');
+})->name('udara');
+
+Route::get('/gunung', function () {
+    return view('gunung');
+})->name('gunung');
+
+Route::get('/satelit', function () {
+    return view('satelit');
+})->name('satelit');
 Route::get('/gempa-bumi', function () {
     return view('gempa-detail');
 })->name('gempa-detail');  
