@@ -2,9 +2,13 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\GempaController;
 
 Route::get('/login', [LoginController::class, 'loginform'])->name('login');
 Route::post('/login', [LoginController::class, 'selectLocation'])->name('login.select');
+
+Route::get('/gempa-bumi/{id?}', [GempaController::class, 'getGempaDetail'])->name('gempa-detail');
+Route::get('/gempa-history', [GempaController::class, 'getGempaHistory'])->name('gempa-history');
 
 Route::get('/', function () {
     return view('home');
@@ -33,10 +37,4 @@ Route::get('/gunung', function () {
 Route::get('/satelit', function () {
     return view('satelit');
 })->name('satelit');
-Route::get('/gempa-bumi', function () {
-    return view('gempa-detail');
-})->name('gempa-detail');  
 
-Route::get('/gempa-history', function () {
-    return view('gempa-history');
-})->name('gempa-history');

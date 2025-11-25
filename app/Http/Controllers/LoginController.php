@@ -18,7 +18,17 @@ class LoginController extends Controller
         $request->validate([
             'location_id' => 'required|exists:Location,locationId',
         ]);
-        session(['selected_location' => $request->input('location_id')]);
+
+        $location = Location::where('locationId', $request->location_id)->first();
+
+        // Simpan koordinat user di session
+        session([
+            'selected_location' => $location->locationId,
+            'user_lat' => $location->latitude,
+            'user_lon' => $location->longitude,
+        ]);
+
         return redirect()->route('home');
     }
+
 }
