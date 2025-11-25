@@ -14,10 +14,6 @@ Route::get('/lainnya', function () {
     return view('lainnya');
 })->name('lainnya');
 
-Route::get('/gempa-bumi', function () {
-    return view('gempa');
-})->name('gempa');
-
 Route::get('/iklim', function () {
     return view('iklim');
 })->name('iklim');
@@ -41,3 +37,10 @@ Route::get('/gunung', function () {
 Route::get('/satelit', function () {
     return view('satelit');
 })->name('satelit');
+Route::get('/gempa-bumi', function () {
+    return view('gempa-detail');
+})->name('gempa-detail');  
+
+Route::get('/gempa-history', function () {
+    return view('gempa-history');
+})->name('gempa-history');
