@@ -9,10 +9,7 @@ Route::post('/login', [LoginController::class, 'selectLocation'])->name('login.s
 
 Route::get('/gempa-bumi/{id?}', [GempaController::class, 'getGempaDetail'])->name('gempa-detail');
 Route::get('/gempa-history', [GempaController::class, 'getGempaHistory'])->name('gempa-history');
-
-Route::get('/', function () {
-    return view('home');
-})->name('home');
+Route::get('/', [GempaController::class, 'getGempaHome'])->name('home');
 
 Route::get('/lainnya', function () {
     return view('lainnya');

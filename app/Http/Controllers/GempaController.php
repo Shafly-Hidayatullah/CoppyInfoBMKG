@@ -85,5 +85,17 @@ class GempaController extends Controller
         return view('gempa-history', compact('earthquakes'));
     }
 
+    public function getGempaHome()
+    {
+        // Get specific earthquake by ID or latest if no ID provided
+        $earthquake = Earthquake::with('location', 'timestamp')->first('earthquakeId')->first();
 
+        $locations = Location::where('locationId', $earthquake->locationId)
+            ->select('latitude', 'longitude')->get();
+        
+        $timestamp = Timestamp::where('timestampId', $earthquake->timestampId)
+            ->select('hour', 'minute')->first();
+
+        return view('home', compact('earthquake', 'locations', 'timestamp'));
+    }
 }
