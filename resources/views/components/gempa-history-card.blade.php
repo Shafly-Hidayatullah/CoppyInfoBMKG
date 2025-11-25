@@ -1,13 +1,17 @@
 @props([
     'id' => null,
     'magnitude' => '4.8',
-    'title' => 'Karera, Sumba Timur',
+    'district' => 'Karera',
+    'city' => 'Sumba Timur',
     'datetime' => '13 Juni 2025 09:28:06 WIB',
     'distance' => '826 km dari Semolowaru',
-    'tsunami' => false
 ])
 
-<a href="" class="block">
+@php
+    $href = $id ? route('gempa-detail', $id) : '#';
+@endphp
+
+<a href="{{ $href }}" class="block">
     <div class="flex items-center bg-white rounded-xl border-2 border-gray-200 shadow-sm p-4 mb-4">
         <div class="flex-shrink-0 w-16 h-16 rounded-full flex items-center justify-center bg-gray-50 border-2 border-gray-200">
             <span class="text-xl font-bold text-orange-500">{{ $magnitude }}</span>
@@ -15,7 +19,7 @@
         <div class="flex-1 ml-4">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="font-semibold text-sm text-gray-800">{{ $title }}</p>
+                    <p class="font-semibold text-sm text-gray-800">{{ $district }}, {{ $city }}</p>
                     <p class="text-xs text-gray-500 mt-1">{{ $datetime }}</p>
                 </div>
                 <div class="text-gray-400">

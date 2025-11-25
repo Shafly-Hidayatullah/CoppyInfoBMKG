@@ -12,14 +12,14 @@ class AirQualitySeeder extends Seeder
 
     public function run(): void
     {
-        AirQuality::create([
+        AirQuality::updateOrCreate([
             'air_qualityId' => 1,
             'locationId' => 1, // Surabaya
             'timestampId' => 1, // 10:30
             'pm25_value' => 45.5
         ]);
 
-        AirQuality::create([
+        AirQuality::updateOrCreate([
             'air_qualityId' => 2,
             'locationId' => 2, // Jakarta
             'timestampId' => 2, // 15:45
