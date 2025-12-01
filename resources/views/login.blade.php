@@ -196,13 +196,13 @@
                         </li>
                     </ul>
                 </div>
-            </div>              
-            <button onclick="window.location.href='{{ route('home') }}'" class="p-2 px-5 bg-blue-500 text-white rounded-full font-medium flex items-center gap-2">
-                Pilih       
+            </div>
+            <button id="pilihBtn" class="p-2 px-5 bg-blue-500 text-white rounded-full font-medium flex items-center gap-2">
+                Pilih
             </button>
         </div>
         <p>atau</p>
-        <button onclick="window.location.href='{{ route('home') }}'" class="p-2 px-5 bg-blue-500 text-white rounded-full font-medium flex items-center gap-2">
+        <button id="gpsBtn" class="p-2 px-5 bg-blue-500 text-white rounded-full font-medium flex items-center gap-2">
             Gunakan GPS
         </button>
     </div>
