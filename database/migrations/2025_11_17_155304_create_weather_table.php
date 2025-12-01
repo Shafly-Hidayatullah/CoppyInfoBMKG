@@ -1,5 +1,4 @@
 <?php
-// 5026231175 create_weather_table.php
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -11,13 +10,16 @@ return new class extends Migration
     {
         Schema::create('weathers', function (Blueprint $table) {
             $table->id('weatherId');
-            // Pastikan tabel 'locations' sudah ada
-            $table->foreignId('locationId')->constrained('locations', 'locationId')->onDelete('cascade');
+
+            $table->foreignId('locationId')
+                  ->constrained('locations', 'locationId')
+                  ->onDelete('cascade');
+
             $table->double('temperature');
             $table->double('humidity');
             $table->double('wind_speed');
             $table->string('weather_condition');
-            $table->string('weather_icon')->nullable();
+            $table->string('weather_icon')->nullable(); // Boleh kosong
             $table->date('forecast_date');
             $table->timestamps();
         });

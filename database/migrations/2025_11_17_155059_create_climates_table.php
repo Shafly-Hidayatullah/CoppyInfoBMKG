@@ -1,5 +1,4 @@
 <?php
-// 5026231175 create_climates_table.php
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -10,12 +9,17 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('climates', function (Blueprint $table) {
-            $table->id('climateId'); // Primary Key
-            // Pastikan tabel 'locations' sudah ada sebelumnya. Jika belum, hapus baris foreignId di bawah ini dulu.
-            $table->foreignId('locationId')->constrained('locations', 'locationId')->onDelete('cascade');
-            $table->double('rainfall_amount');
+            $table->id('climateId');
+
+            // Perbaikan: Syntax lebih ringkas & aman
+            // Pastikan tabel 'locations' sudah dibuat sebelumnya
+            $table->foreignId('locationId')
+                  ->constrained('locations', 'locationId') // Referensi ke tabel locations kolom locationId
+                  ->onDelete('cascade');
+
+            $table->float('rainfall_amount');
             $table->integer('rainy_days');
-            $table->date('record_date'); // Untuk filter tanggal
+            $table->date('record_date');
             $table->timestamps();
         });
     }

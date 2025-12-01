@@ -1,6 +1,9 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ClimateController;
+use App\Http\Controllers\WeatherController;
+use App\Http\Controllers\SatelliteImageryController;
 
 Route::get('/login', function () {
     return view('login');
@@ -31,13 +34,15 @@ Route::get('/cuaca', function () {
 })->name('cuaca');
 
 
-// 5026231175 Route untuk Climate dan Weather
-Route::get('/climates/filter', [ClimateController::class, 'filterByDate'])->name('climates.filter');
-Route::get('/weathers/location/{locationId}', [WeatherController::class, 'getByLocation'])->name('weathers.location');
+// --- 5026231175 CLIMATE ROUTES ---
+// Taruh route custom (filter) SEBELUM resource agar tidak dianggap sebagai {id}
+Route::get('climate/filter', [ClimateController::class, 'filterByDate'])->name('climate.filter');
+Route::resource('climate', ClimateController::class);
 
-Route::resource('climates', ClimateController::class);
-Route::resource('weathers', WeatherController::class);
+// --- 5026231175 WEATHER ROUTES ---
+Route::get('weather/location/{locationId}', [WeatherController::class, 'getByLocation'])->name('weathers.location');
+Route::resource('weather', WeatherController::class);
 
-// 5026231175 Route untuk Satellite Imagery
+// --- 5026231175 SATELLITE ROUTES ---
+Route::get('satellite/filter', [SatelliteImageryController::class, 'filterByInterval'])->name('satellite.filter');
 Route::resource('satellite', SatelliteImageryController::class);
-Route::get('/satellite-filter', [SatelliteImageryController::class, 'filterByInterval'])->name('satellite.filter');
