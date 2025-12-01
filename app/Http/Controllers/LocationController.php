@@ -75,6 +75,7 @@ class LocationController extends Controller
         $location->update($request->all());
         return response()->json(['data' => $location]);
     }
+
     
     /**
      * CRUD: Hapus Lokasi.

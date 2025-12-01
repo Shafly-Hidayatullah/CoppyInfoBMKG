@@ -40,6 +40,7 @@ class VolcanoController extends Controller
             ->where('volcano_name', 'LIKE', "%{$name}%")
             ->get();
 
+
         if ($volcanoes->isEmpty()) {
             // Sesuai Alternate Flow b) "Data gunung tidak ditemukan" [cite: 1658]
             return response()->json([
@@ -47,6 +48,7 @@ class VolcanoController extends Controller
                 'message' => 'Data gunung tidak tersedia'
             ], 404);
         }
+
 
         return response()->json([
             'status' => 'success',
@@ -72,7 +74,7 @@ class VolcanoController extends Controller
     }
 
     /**
-     * CRUD: Menyimpan data gunung baru (Untuk Admin/Sistem BMKG).
+     * CRUD: Menyimpan data gunung baru (Untuk Admin atau Sistem BMKG).
      */
     public function store(Request $request)
     {
