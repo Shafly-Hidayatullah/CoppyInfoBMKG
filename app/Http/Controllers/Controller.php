@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Location;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
@@ -11,6 +13,8 @@ use Illuminate\Support\Facades\Log;
 //abstract class Controller
 class LocationController extends Controller
 {
+ //
+}
     /**
      * Kembalikan daftar lokasi (province/city/district) yang dapat dipilih user.
      * Mendukung query ?q=nama untuk pencarian.
