@@ -12,13 +12,13 @@ class UserSeeder extends Seeder
 
     public function run(): void
     {
-        User::create([
+        User::updateOrCreate([
             'userId' => 101,
             'locationId' => 1, // Merujuk ke Surabaya
             'timestampId' => 1  // Merujuk ke 10:30
         ]);
 
-        User::create([
+        User::updateOrCreate([
             'userId' => 102,
             'locationId' => 2, // Merujuk ke Jakarta
             'timestampId' => 2  // Merujuk ke 15:45

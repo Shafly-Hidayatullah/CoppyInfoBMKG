@@ -3,22 +3,19 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AirQualityDashboardController;
 use App\Http\Controllers\EarthquakeDashboardController;
+use App\Http\Controllers\LoginController;
+use App\Http\Controllers\GempaController;
 
-Route::get('/login', function () {
-    return view('login');
-})->name('login');
+Route::get('/login', [LoginController::class, 'loginform'])->name('login');
+Route::post('/login', [LoginController::class, 'selectLocation'])->name('login.select');
 
-Route::get('/', function () {
-    return view('home');
-})->name('home');
+Route::get('/gempa-bumi/{id?}', [GempaController::class, 'getGempaDetail'])->name('gempa-detail');
+Route::get('/gempa-history', [GempaController::class, 'getGempaHistory'])->name('gempa-history');
+Route::get('/', [GempaController::class, 'getGempaHome'])->name('home');
 
 Route::get('/lainnya', function () {
     return view('lainnya');
 })->name('lainnya');
-
-Route::get('/gempa-bumi', function () {
-    return view('gempa');
-})->name('gempa');
 
 Route::get('/iklim', function () {
     return view('iklim');
@@ -27,6 +24,19 @@ Route::get('/iklim', function () {
 Route::get('/cuaca', function () {
     return view('cuaca');
 })->name('cuaca');
+
+Route::get('/udara', function () {
+    return view('udara');
+})->name('udara');
+
+Route::get('/gunung', function () {
+    return view('gunung');
+})->name('gunung');
+
+Route::get('/satelit', function () {
+    return view('satelit');
+})->name('satelit');
+
 
 // BLOCK ROUTE CRUD DASHBOARD KUALITAS UDARA (HARUS DI WEB.PHP)
 Route::controller(AirQualityDashboardController::class)->group(function () {

@@ -180,31 +180,19 @@
             </svg>
         </div>
 
-        <div class="flex flex-row items-start justify-between gap-4">
-            <div class="flex flex-col relative">
-                <button id="dropdownButton"
-                class="inline-flex items-center justify-center w-48 border border-black rounded-full px-4 py-2 text-sm text-center position-relative ">
-                    Cari Kelurahan / Desa
-                    <svg class="w-4 h-4 ms-1.5 -me-0.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                        <path d="m19 9-7 7-7-7" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                </button>
-                <div id="dropdownMenu" class="z-10 hidden w-48 bg-white rounded-xl absolute top-full">
-                    <ul>
-                        <li>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            <button id="pilihBtn" class="p-2 px-5 bg-blue-500 text-white rounded-full font-medium flex items-center gap-2">
+        <form method="POST" action="{{ route('login.select') }}" class="flex flex-col items-center justify-between gap-4 px-6 ">
+            @csrf
+            <select name="location_id" class="form-select border border-gray-300 rounded-full p-2 w-full text-xs">
+                @foreach ($locations as $loc)
+                    <option value="{{ $loc->locationId }}">
+                        {{ $loc->district }}{{ $loc->city ? ', ' . $loc->city : '' }}{{ $loc->province ? ', ' . $loc->province : '' }}
+                    </option>
+                @endforeach
+            </select>
+            <button type="submit" class="p-2 px-5 bg-blue-500 text-white rounded-full font-medium flex items-center gap-2">
                 Pilih
             </button>
-        </div>
-        <p>atau</p>
-        <button id="gpsBtn" class="p-2 px-5 bg-blue-500 text-white rounded-full font-medium flex items-center gap-2">
-            Gunakan GPS
-        </button>
+        </form>
     </div>
 </body>
 </html>
