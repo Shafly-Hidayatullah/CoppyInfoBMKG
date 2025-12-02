@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('satellite_imageries', function (Blueprint $table) {
             $table->id('imageryId'); // Primary Key sesuai doc
             // Pastikan tabel locations sudah ada
-            $table->foreignId('locationId')->constrained('locations', 'locationId')->onDelete('cascade');
+            $table->foreignId('locationId')->constrained('Location', 'locationId')->onDelete('cascade');
             $table->double('temperature_surface'); // Sesuai doc: visualisasi suhu
             $table->dateTime('recorded_at'); // Representasi Timestamp
             $table->timestamps();

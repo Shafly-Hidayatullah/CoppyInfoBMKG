@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id('weatherId');
 
             $table->foreignId('locationId')
-                  ->constrained('locations', 'locationId')
+                  ->constrained('Location', 'locationId')
                   ->onDelete('cascade');
 
             $table->double('temperature');

@@ -1,10 +1,10 @@
 @extends('components.mobile')
 
 @section('content')
-<div class="px-2 py-4">
+<div class="px-6 py-4">
 
     <!-- Search Bar -->
-    <div class="w-full">
+    <div class="w-full ">
         <div class="bg-white shadow-md rounded-full px-4 py-2 flex items-center">
             <input 
                 type="text" 

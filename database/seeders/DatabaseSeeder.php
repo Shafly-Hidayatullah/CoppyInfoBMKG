@@ -20,9 +20,11 @@ class DatabaseSeeder extends Seeder
             TimestampSeeder::class,
 
             // 2. Baru seed tabel transaksi (yang memiliki foreign key)
-            UserSeeder::class,
             EarthquakeSeeder::class,
             AirQualitySeeder::class,
+            WeatherSeeder::class,
+            VolcanoSeeder::class,
+            ClimateSeeder::class,
             // Tambahkan seeder lain jika ada (misal: Volcano, Climate, dll)
         ]);
     }

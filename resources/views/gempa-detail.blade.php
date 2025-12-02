@@ -5,7 +5,7 @@
 @section('content')
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
     
-    <div class="container static flex flex-col items-center">
+    <div class="container static flex flex-col items-center px-4">
         <div id="map" class="absolute w-[358px] h-[520px] z-0"></div>
         <div class="flex flex-col justify-between gap-4 z-10 bg-white py-4 px-5 rounded-lg w-full shadow-lg mt-[300px]">
             <p class="font-bold text-xl">

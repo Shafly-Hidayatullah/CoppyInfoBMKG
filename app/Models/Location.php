@@ -1,5 +1,5 @@
 <?php
-// [cite: 10]
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -9,33 +9,14 @@ class Location extends Model
 {
     use HasFactory;
 
-    protected $primaryKey = 'locationId'; // Definisikan PK custom
+    // --- Table & Primary Key ---
+    protected $table = 'Location';     // gunakan 'locations' jika tabelnya plural
+    protected $primaryKey = 'locationId';
+    public $incrementing = false;      // karena locationId diisi manual, bukan auto increment
+    public $timestamps = false;        // tabel Location tidak memiliki created_at & updated_at
 
-    protected $fillable = ['city', 'province'];
-
-    // Relasi ke Weather (One to Many)
-    public function weathers()
-    {
-        return $this->hasMany(Weather::class, 'locationId', 'locationId');
-    }
-
-    // Relasi ke Climate
-    public function climates()
-    {
-        return $this->hasMany(Climate::class, 'locationId', 'locationId');
-    }
-
-    // Relasi ke Satellite
-    public function satellites()
-    {
-        return $this->hasMany(SatelliteImagery::class, 'locationId', 'locationId');
-    }
-    protected $table = 'Location'; // 1. Beri tahu nama tabel yang benar
-    protected $primaryKey = 'locationId'; // 2. Beri tahu nama primary key
-    public $incrementing = false; // 3. Beri tahu primary key bukan auto-increment (jika tidak)
-    public $timestamps = false; // 4. Beri tahu tidak ada kolom created_at/updated_at
-
-    protected $fillable = [ // 5. Definisikan kolom yang boleh diisi
+    // --- Mass Assignment ---
+    protected $fillable = [
         'locationId',
         'province',
         'city',
@@ -44,18 +25,51 @@ class Location extends Model
         'longitude',
     ];
 
-    // Definisikan relasi
-    public function users() {
-        return $this->hasMany(User::class, 'locationId');
-    }
-    public function earthquakes() {
-        return $this->hasMany(Earthquake::class, 'locationId');
-    }
-    public function airQualities() {
-        return $this->hasMany(AirQuality::class, 'locationId');
+    // --- Relationships ---
+
+    // Weather
+    public function weathers()
+    {
+        return $this->hasMany(Weather::class, 'locationId', 'locationId');
     }
 
-    // 6. Untuk Route-Model Binding (Penting untuk Controller)
+    // Climate
+    public function climates()
+    {
+        return $this->hasMany(Climate::class, 'locationId', 'locationId');
+    }
+
+    // Satellite Imagery
+    public function satellites()
+    {
+        return $this->hasMany(SatelliteImagery::class, 'locationId', 'locationId');
+    }
+
+    // Users
+    public function users()
+    {
+        return $this->hasMany(User::class, 'locationId', 'locationId');
+    }
+
+    // Earthquake
+    public function earthquakes()
+    {
+        return $this->hasMany(Earthquake::class, 'locationId', 'locationId');
+    }
+
+    // Air Quality
+    public function airQualities()
+    {
+        return $this->hasMany(AirQuality::class, 'locationId', 'locationId');
+    }
+
+    // Volcano
+    public function volcanoes()
+    {
+        return $this->hasMany(Volcano::class, 'locationId', 'locationId');
+    }
+
+    // --- Route Model Binding ---
     public function getRouteKeyName()
     {
         return 'locationId';

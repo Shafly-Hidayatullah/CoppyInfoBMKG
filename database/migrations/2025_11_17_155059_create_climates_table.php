@@ -14,7 +14,7 @@ return new class extends Migration
             // Perbaikan: Syntax lebih ringkas & aman
             // Pastikan tabel 'locations' sudah dibuat sebelumnya
             $table->foreignId('locationId')
-                  ->constrained('locations', 'locationId') // Referensi ke tabel locations kolom locationId
+                  ->constrained('Location', 'locationId') // Referensi ke tabel locations kolom locationId
                   ->onDelete('cascade');
 
             $table->float('rainfall_amount');
