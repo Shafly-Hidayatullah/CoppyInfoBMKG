@@ -37,7 +37,7 @@
     </header>
     
     <!-- Main Content -->
-    <main class="flex-1 px-4 overflow-y-auto">
+    <main class="flex-1 overflow-y-auto">
         @yield('content')
     </main>
 

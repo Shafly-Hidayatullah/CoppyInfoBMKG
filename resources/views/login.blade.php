@@ -7,7 +7,7 @@
     <link rel="icon" type="image/x-icon" href="{{ asset('assets/InfoBMKG.png') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-gray-100 text-gray-900 h-[670px] w-[360px] flex flex-col justify-center mx-auto my-8 border border-gray-300 rounded-lg shadow-lg">
+<body class="bg-gray-100 text-gray-900 h-[670px] w-[360px] flex flex-col justify-center items-center mx-auto my-8 border border-gray-300 rounded-lg shadow-lg">
     <div class="flex flex-col text-center items-center justify-center gap-2">
         <h1 class="font-bold text-2xl">Pilih Lokasi Anda</h1>
         <div>
