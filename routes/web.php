@@ -8,6 +8,7 @@ use App\Http\Controllers\AirQualityDashboardController;
 use App\Http\Controllers\EarthquakeDashboardController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\GempaController;
+use App\Http\Controllers\VolcanoController;
 
 Route::get('/login', [LoginController::class, 'loginform'])->name('login');
 Route::post('/login', [LoginController::class, 'selectLocation'])->name('login.select');
@@ -86,3 +87,5 @@ Route::controller(EarthquakeDashboardController::class)->group(function () {
     // URI: /dashboard/earthquakes/{id} dengan method DELETE
     Route::delete('/dashboard/earthquakes/{id}', 'destroy')->name('earthquake.destroy');
 });
+
+Route::get('/volcanoes', [VolcanoController::class, 'index']);
