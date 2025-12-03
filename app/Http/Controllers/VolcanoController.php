@@ -14,7 +14,7 @@ class VolcanoController extends Controller
     {
         // Mengambil data gunung beserta relasi lokasinya dan waktu update
         // Sesuai Class Diagram atribut: volcano_name, status, radius, dll 
-        $volcanoes = Volcano::with(['location', 'timestampData'])->get();
+        $volcanoes = Volcano::with(['location', 'timestamp'])->get();
 
         return response()->json([
             'status' => 'success',
